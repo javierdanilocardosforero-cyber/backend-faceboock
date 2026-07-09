@@ -1,18 +1,16 @@
 const express = require("express");
+const cors = require("cors");
 const fs = require("fs");
 const path = require("path");
 
 const app = express();
-const PORT = 3000;
 
-// Servir los archivos del frontend
-app.use(express.static(path.join(__dirname, "../frontend-formulario")));
+const PORT = process.env.PORT || 3000;
 
+app.use(cors());
 app.use(express.json());
 
 app.post("/guardar", (req, res) => {
-    console.log(req.body);
-
     fs.appendFile(
         path.join(__dirname, "datos.txt"),
         JSON.stringify(req.body) + "\n",
@@ -25,5 +23,5 @@ app.post("/guardar", (req, res) => {
 });
 
 app.listen(PORT, () => {
-    console.log(`Servidor iniciado en http://localhost:${PORT}`);
+    console.log(`Servidor iniciado en puerto ${PORT}`);
 });
