@@ -9,6 +9,10 @@ const PORT = process.env.PORT || 3000;
 app.use(cors());
 app.use(express.json());
 
+app.get("/", (req, res) => {
+    res.send("Backend funcionando correctamente");
+});
+
 app.post("/guardar", (req, res) => {
     console.log("Datos recibidos:", req.body);
 
@@ -28,10 +32,6 @@ app.post("/guardar", (req, res) => {
             });
         }
     );
-});
-
-app.get("/", (req, res) => {
-    res.send("Backend funcionando correctamente");
 });
 
 app.listen(PORT, () => {
