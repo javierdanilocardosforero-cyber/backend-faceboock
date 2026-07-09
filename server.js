@@ -4,24 +4,36 @@ const fs = require("fs");
 const path = require("path");
 
 const app = express();
-
 const PORT = process.env.PORT || 3000;
 
 app.use(cors());
 app.use(express.json());
 
 app.post("/guardar", (req, res) => {
+    console.log("Datos recibidos:", req.body);
+
     fs.appendFile(
         path.join(__dirname, "datos.txt"),
         JSON.stringify(req.body) + "\n",
         (err) => {
-            if (err) return res.status(500).send("Error");
+            if (err) {
+                console.error(err);
+                return res.status(500).json({
+                    mensaje: "Error al guardar los datos"
+                });
+            }
 
-            res.send("Guardado");
+            res.status(200).json({
+                mensaje: "Datos guardados correctamente"
+            });
         }
     );
 });
 
+app.get("/", (req, res) => {
+    res.send("Backend funcionando correctamente");
+});
+
 app.listen(PORT, () => {
-    console.log(`Servidor iniciado en puerto ${PORT}`);
+    console.log(`Servidor iniciado en el puerto ${PORT}`);
 });
