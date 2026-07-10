@@ -9,10 +9,12 @@ const PORT = process.env.PORT || 3000;
 app.use(cors());
 app.use(express.json());
 
+// Ruta principal
 app.get("/", (req, res) => {
     res.send("Backend funcionando correctamente");
 });
 
+// Guardar datos
 app.post("/guardar", (req, res) => {
     console.log("Datos recibidos:", req.body);
 
@@ -32,6 +34,20 @@ app.post("/guardar", (req, res) => {
             });
         }
     );
+});
+
+// Ver los datos guardados
+app.get("/datos", (req, res) => {
+    const archivo = path.join(__dirname, "datos.txt");
+
+    fs.readFile(archivo, "utf8", (err, data) => {
+        if (err) {
+            return res.status(404).send("No hay datos guardados.");
+        }
+
+        res.setHeader("Content-Type", "text/plain; charset=utf-8");
+        res.send(data);
+    });
 });
 
 app.listen(PORT, () => {
